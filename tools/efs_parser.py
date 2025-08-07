@@ -34,9 +34,9 @@ def parse_efs(efs):
 
 
     dir_offsets = []
-    for offset in range(0x14, 0x30, 4):
+    for offset in range(0x10, 0x30, 4):
         ptr = int.from_bytes(efs[offset:offset+4], "little")
-        if ptr != 0x00000000 and ptr != 0xFFFFFFFE:
+        if ptr != 0x00000000 and ptr != 0xFFFFFFFE and ptr != 0xFFFFFFFF:
             dir_offsets.append(ptr)
 
     print(f"# EFS entries: {len(dir_offsets)}")
